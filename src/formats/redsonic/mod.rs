@@ -44,7 +44,7 @@ pub fn extract_redsonic(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Result<(), 
         if !present {
             continue
         }
-        println!("\n#{}/{} - {}, Size: {}", p+1, total, name, size);
+        println!("\n({}/{}) - {}, Size: {}", p+1, total, name, size);
         let mut data = common::read_exact(&mut file, size as usize)?;
         data.iter_mut().for_each(|b| *b = !*b); //also data decode
 

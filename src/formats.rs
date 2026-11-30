@@ -49,6 +49,7 @@ pub mod utv;
 pub mod spf1;
 pub mod zimage;
 pub mod redsonic;
+pub mod yamaha_av;
 
 pub mod pup;
 pub mod dwcp;
@@ -351,6 +352,11 @@ pub fn get_registry() -> Vec<Format> {
             name: "redsonic",
             detector_func: crate::formats::redsonic::is_redsonic_file,
             extractor_func: crate::formats::redsonic::extract_redsonic,
+        },
+        Format {
+            name: "yamaha_av",
+            detector_func: crate::formats::yamaha_av::is_yamaha_av_file,
+            extractor_func: crate::formats::yamaha_av::extract_yamaha_av,
         },
     ]
 }

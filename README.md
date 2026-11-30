@@ -318,6 +318,10 @@ Tip: if you have split ROM (.ROM-00 and .ROM-01), extract both into the same fol
 **Options:**   
 ※ Support `dump_dec_hdrs` option (dump decoded claims)
 
+## Yamaha AV
+**Used in:** Some Yamaha AV devices (AVR..)  
+**Notes:** **Depends on keys** - see keys.ukf, some newer format is not supported  
+
 ## Zoran ZImage
 **Used in:** Some TVs based on Zoran SoC (Sharp, Toshiba ...)  
 **Notes:** Decryption is not supported,  
@@ -325,4 +329,4 @@ Tip: if you have split ROM (.ROM-00 and .ROM-01), extract both into the same fol
 `zimage:remove_oob` - Remove OOB/Spare data from produced images   
 
 # License
-Licensed under GNU GPL v3.  
+CODE is licensed under GNU GPL v3.  
