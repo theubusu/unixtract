@@ -216,6 +216,11 @@ Tip: if you have split ROM (.ROM-00 and .ROM-01), extract both into the same fol
 **Options:**   
 ※ Support `dump_dec_hdrs` option
 
+## Panasonic DSC
+**Used in:** Panasonic LUMIX series cameras  
+**Notes:** Newer format is not supported.  
+**Thanks to:** ptool & https://github.com/iampaulc/lumix-upd-toolkit      
+
 ## Panasonic Blu-Ray
 **Used in:** Panasonic Blu-Ray Players and Recorders  
 **Common names:** `PANA_DVD.FRM`, `PANA_ESD.FRM`, `PANAEUSB.FRM`      

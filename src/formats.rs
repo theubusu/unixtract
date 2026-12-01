@@ -50,6 +50,7 @@ pub mod spf1;
 pub mod zimage;
 pub mod redsonic;
 pub mod yamaha_av;
+pub mod pana_dsc;
 
 pub mod pup;
 pub mod dwcp;
@@ -357,6 +358,11 @@ pub fn get_registry() -> Vec<Format> {
             name: "yamaha_av",
             detector_func: crate::formats::yamaha_av::is_yamaha_av_file,
             extractor_func: crate::formats::yamaha_av::extract_yamaha_av,
+        },
+        Format {
+            name: "pana_dsc",
+            detector_func: crate::formats::pana_dsc::is_pana_dsc_file,
+            extractor_func: crate::formats::pana_dsc::extract_pana_dsc,
         },
     ]
 }

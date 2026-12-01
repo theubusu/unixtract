@@ -224,6 +224,19 @@ collection "ONKYO_NEW_KEYS": {
     "PIOHIM1001": {x"504F0D8F617810BDDCBBD12C8865F9B200635A88B4B3E404F5A33C05088AC70B"},
 }
 
+#panasonic DSC
+#for encMode = 1 default key
+key "PANA_DSC_KEY1": {x"0c9ef8efe6cd114f1f441e3e6735c285"}
+
+#for encMode = 2
+collection "PANA_DSC_AES": {
+	"GH2": 	{x"90b43b5ce34c6e667fb28376b5fa5c27"},
+	"GF2": 	{x"4b8ba02b85110dcec98b591f5528fbc2"},
+	"GF3": 	{x"3f7e85394912a4d81247c9af4e20ce81"},
+	"G3": 	{x"e686c04a4336f0bf23fd56f925ee553e"},
+	"GX1": 	{x"e4252eb939691d4af1084995691e6151"},
+}
+
 #pana dvd keys (no AES)
 collection "PANA_DVD_KEYONLY": {
     "Old":          {x"DF7215C7427FD010"},
