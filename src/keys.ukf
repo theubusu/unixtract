@@ -226,15 +226,21 @@ collection "ONKYO_NEW_KEYS": {
 
 #panasonic DSC
 #for encMode = 1 default key
-key "PANA_DSC_KEY1": {x"0c9ef8efe6cd114f1f441e3e6735c285"}
+key "PANA_DSC_ENC1": {x"0c9ef8efe6cd114f1f441e3e6735c285"}
 
-#for encMode = 2
-collection "PANA_DSC_AES": {
+#for encMode = 2, AES
+collection "PANA_DSC_ENC2": {
 	"GH2": 	{x"90b43b5ce34c6e667fb28376b5fa5c27"},
 	"GF2": 	{x"4b8ba02b85110dcec98b591f5528fbc2"},
 	"GF3": 	{x"3f7e85394912a4d81247c9af4e20ce81"},
 	"G3": 	{x"e686c04a4336f0bf23fd56f925ee553e"},
 	"GX1": 	{x"e4252eb939691d4af1084995691e6151"},
+}
+
+#for encMode = 3, AES(5rounds)
+collection "PANA_DSC_ENC3": {
+	"GM1": 	{x"350481b566d22d5b89dc46775e644622"},
+	"GM5":	{x"f630c6cfad87f78031327ba55193fa4c"},
 }
 
 #pana dvd keys (no AES)

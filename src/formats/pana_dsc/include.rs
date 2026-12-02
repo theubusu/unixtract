@@ -17,9 +17,9 @@ pub struct Header {
     pub enc_mode: u32,
     pub payload_offset: u32,
     pub payload_size: u32,
-    _hash: [u8;16],
-    _pad: [u8;48],
-    pub aes_iv: [u8;16],    //for encMode=2
+
+    //for v1 - [u8;16] md5
+    //for v2 - u32 crc32
 }
 impl Header {
     pub fn model(&self) -> String {
@@ -54,5 +54,39 @@ pub struct ListEntry {
 impl ListEntry {
     pub fn name(&self) -> String {
         common::string_from_bytes(&self.name_bytes)
+    }
+}
+
+
+// v2
+#[derive(BinRead)]
+pub struct V2Inner {
+    _brand_magic: [u8;32],       // "panasonic"
+    _signature: [u8;64],
+    _pad: [u8;64],
+    _i_hdr: Header,             //same as outer, for sign
+    _i_offset: u32,
+    _i_size: u32,
+    pub entry_count: u32,
+    #[br(count=entry_count)] pub entries: Vec<V2ListEntry>,
+}
+
+#[derive(BinRead)]
+pub struct V2ListEntry {
+    name_bytes: [u8;12],
+    pub offset: u32,
+    pub size: u32,
+    pub flash_offset: u32,
+    pub flags: u32,
+    pub hash: [u8;32],      //sha256
+    pub iv: [u8;16],
+    _pad: [u8;16],
+}
+impl V2ListEntry {
+    pub fn name(&self) -> String {
+        common::string_from_bytes(&self.name_bytes)
+    }
+    pub fn is_encrypted(&self) -> bool {
+        return self.flags & 1 != 0
     }
 }

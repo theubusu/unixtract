@@ -218,7 +218,7 @@ Tip: if you have split ROM (.ROM-00 and .ROM-01), extract both into the same fol
 
 ## Panasonic DSC
 **Used in:** Panasonic LUMIX series cameras  
-**Notes:** Newer format is not supported.  
+**Notes:** **Depends on keys (Newer models)** - see keys.ukf  
 **Thanks to:** ptool & https://github.com/iampaulc/lumix-upd-toolkit      
 
 ## Panasonic Blu-Ray
