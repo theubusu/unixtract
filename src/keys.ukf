@@ -95,6 +95,7 @@ collection "MSD11": {
     "KantM2L":		{x"46b04f5e794ca4377a20951c9ea00427"}, #T-KTM2L*- 2018
     "KantSU":		{x"19e1ba41163f03735e692d9daa2cbb47"}, #T-KTSU* - 2018
 	"MuseM":		{x"282e70fd55e2ad741c4df96138d62980"}, #T-MSM*  - 2019
+	"MuseL":		{x"6b67c53dd5707ccbfe0120343af17672"}, #T-MSL*	- 2019
     "NikeM":		{x"dd18df36fdbbd957bcdf1a69aa5c06d6"}, #T-NKM*  - 2020
     "NikeL":		{x"5bab1098dab48792619ebd63650d929f"}, #T-NKL*  - 2020
     "KantSU2":		{x"ae2117f9ec83931998781a8bc068116d"}, #T-KTSU2* - 2020
