@@ -40,7 +40,6 @@ pub fn unlzop_to_file(data: &[u8], file_path: PathBuf) -> Result<(), Box<dyn std
         return Err("Unsupported compression method!".into());
     }
 
-    let lzo = minilzo_rs::LZO::init()?;
     let mut out_file = OpenOptions::new().create(true).append(true).open(file_path)?;
     loop {
         if (data.len() as u64 - data_reader.position()) < 12 { //check if there are enough bytes to read a segment header
@@ -60,7 +59,7 @@ pub fn unlzop_to_file(data: &[u8], file_path: PathBuf) -> Result<(), Box<dyn std
         if segment_header.uncompressed_size == segment_header.compressed_size { //if uncomp size = comp size, this segment is not compressed
             stored_data
         } else {
-            lzo.decompress(&stored_data, segment_header.uncompressed_size as usize)?
+            lzo::decompress(&stored_data, segment_header.uncompressed_size as usize)?
         };
 
         let calc_checksum = adler32(&out_data.as_slice());

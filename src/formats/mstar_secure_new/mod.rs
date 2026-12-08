@@ -39,18 +39,13 @@ pub fn extract_mstar_secure_new(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Res
             chunk_info.segment_size, chunk_info.file_data_offset, chunk_info.file_data_len);
 
     //get sample for key test
-    let start_enc = common::read_file(&mut file, chunk_info.file_data_offset as u64, 0x80)?;
+    let start_enc = common::read_file(&mut file, chunk_info.file_data_offset as u64, 0x90)?;
     let mut key: Option<[u8;32]> = None;
     for (name, keys) in app_ctx.keys.get_collection("MSTAR_SECURE")? {
         let ckey: [u8; 32] = keys.first().unwrap().as_slice().try_into().unwrap();
         let dec = decrypt_aes256_cbc_nopad(&start_enc, &ckey, &[0u8;16])?;
 
-        let looks_like_script = dec.iter()
-            .position(|&c| c == b'\n')
-            .map(|p| dec[p + 1..].is_ascii())
-            .unwrap_or(false);
-
-        if dec.is_ascii() || looks_like_script {
+        if dec[18..].is_ascii() {     //some script starts with # + 16 bytes (The random bytes above is for AES-CBC random IV). so skip these
             println!("\nUsing key: {}", name);
             key = Some(ckey);
             break;
