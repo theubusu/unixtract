@@ -8,7 +8,7 @@ use std::io::Write;
 
 use crate::utils::common;
 use crate::utils::global::opt_dump_dec_hdr;
-use crate::utils::compression::{decompress_lzma, decompress_lz4};
+use crate::utils::compression::{decompress_lzma, decompress_lz4, decompress_lz4_frame};
 use crate::utils::lzop::{unlzop_to_file};
 use crate::utils::sparse::{unsparse_to_file};
 use include::*;
@@ -59,8 +59,11 @@ pub fn extract_mstar(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Result<(), Box
     for line in &lines {
         if line.starts_with("filepartload") {
             let parts: Vec<&str> = line.split_whitespace().collect();
-            let offset = parse_number(parts[3]).unwrap_or(0);
-            let size = parse_number(parts[4]).unwrap_or(0);
+            let mut offset = parse_number(parts[3]).unwrap_or(0);
+            let mut size = parse_number(parts[4]).unwrap_or(0);
+            if app_ctx.has_option("mstar:swap_filepartload") {
+                (offset, size) = (size, offset);
+            }
 
             //try to get partname from comment
             //let mut partname = if let Some(idx) = line.find('#') {
@@ -88,6 +91,11 @@ pub fn extract_mstar(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Result<(), Box
                     compression = CompressionType::Lz4;
                     let parts: Vec<&str> = lines[j].split_whitespace().collect();
                     lz4_expect_size = parse_number(parts[5]).unwrap_or(0);
+                }
+                if lines[j].starts_with("unlz4"){
+                    compression = CompressionType::Lz4;
+                    let parts: Vec<&str> = lines[j].split_whitespace().collect();
+                    lz4_expect_size = parse_number(parts[3]).unwrap_or(0);
                 }
                 if lines[j].starts_with("mmc unlzo"){
                     compression = CompressionType::Lzo;
@@ -124,6 +132,22 @@ pub fn extract_mstar(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Result<(), Box
                         partname = parts[3]
                     }
                 }
+
+                //get partname from "partition write"
+                if lines[j].starts_with("partition write") | lines[j].starts_with("partition swrite") {
+                    let parts: Vec<&str> = lines[j].split_whitespace().collect();
+                    if partname == "unknown" {
+                        partname = parts[4]
+                    }
+                    if parts[1] == "swrite" {   //sparse
+                        if compression == CompressionType::Lz4 {
+                            compression = CompressionType::Lz4Sparse;
+                        } else {
+                            compression = CompressionType::Sparse;
+                        }
+                    }
+                }
+
    
                 j += 1;
             }
@@ -155,7 +179,12 @@ pub fn extract_mstar(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Result<(), Box
                 out_data = decompress_lzma(&pass_1)?;
             } else if compression == CompressionType::Lz4 {
                 println!("- Decompressing lz4, expected size: {}", lz4_expect_size);
-                out_data = decompress_lz4(&data, lz4_expect_size.try_into().unwrap())?;
+                //frame
+                if data.starts_with(b"\x04\x22\x4D\x18") {
+                    out_data = decompress_lz4_frame(&data)?;
+                } else {
+                    out_data = decompress_lz4(&data, lz4_expect_size.try_into().unwrap())?;
+                }
             } else if compression == CompressionType::Lzo {
                 println!("- Decompessing LZO..");
                 unlzop_to_file(&data, output_path)?;
@@ -165,8 +194,11 @@ pub fn extract_mstar(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Result<(), Box
             } else if compression == CompressionType::Lz4Sparse {
                 println!("- Decompressing LZ4, expected size: {}...", lz4_expect_size);
 
-                let sparse_data =
-                    decompress_lz4(&data, lz4_expect_size.try_into().unwrap())?;
+                let sparse_data = if data.starts_with(b"\x04\x22\x4D\x18") {
+                     decompress_lz4_frame(&data)?
+                } else {
+                     decompress_lz4(&data, lz4_expect_size.try_into().unwrap())?
+                };
 
                 println!("- Unsparsing LZ4 output...");
 

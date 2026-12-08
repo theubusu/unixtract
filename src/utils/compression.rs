@@ -38,6 +38,13 @@ pub fn decompress_lz4(compressed_data: &[u8], original_size: i32) -> Result<Vec<
     }
 }
 
+pub fn decompress_lz4_frame(compressed_data: &[u8]) -> Result<Vec<u8>, std::io::Error> {
+    let mut decoder = lz4::Decoder::new(compressed_data)?;
+    let mut decompressed = Vec::new();
+    decoder.read_to_end(&mut decompressed)?;
+    Ok(decompressed)
+}
+
 pub fn decompress_bzip(compressed: &[u8]) -> std::io::Result<Vec<u8>> {
     let mut decoder = BzDecoder::new(compressed);
     let mut decompressed = Vec::new();

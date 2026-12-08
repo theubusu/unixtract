@@ -139,6 +139,7 @@ Tip: if you have split ROM (.ROM-00 and .ROM-01), extract both into the same fol
 **Notes:** All files should be supported, includes lzop, lz4, lzma, sparse_write support  
 **Options:**  
 `mstar:keep_unknown` - Save data with unknown destination.  
+`mstar:swap_filepartload` - Some files have a version of filepartload command with swapped arguments, and there is no good way to detect that. If you get any errors, try using it.   
 ※ Support `dump_dec_hdrs` option (will save the script)  
 
 ## MStar/Mediatek upgrade bin (Secure, new)
