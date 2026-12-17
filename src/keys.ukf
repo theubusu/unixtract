@@ -471,7 +471,7 @@ collection "YAMAHA_AV": {
 # https://github.com/openlgtv/epk2extract
 collection "EPK": {
     # unknown
-    "unknown":                                             {x"214BF3C129547AF31D32A5ECB4742192"},
+    "unknown":                                             {x"214BF3C129547AF31D32A5ECB47421"},
 
     # common
     "BCM35230/early MTK5369 and LG1152":                   {x"1F1E1D1C1B1A19180706050403020100"},
@@ -508,6 +508,7 @@ collection "EPK": {
     "lm21ut - MStar webOS 6 StanbyME (2022)":              {x"FC9D81DEC206BA62614C949C43D2DA91D23E9FF3DF9674D69A444D13277BDF96"},
     "lm21an - MStar webOS 7 (2022)":                       {x"3435663331313732316538383063663538306161643131653335323334613034"},
     "lm21ann - MStar webOS 8 (2023)":                      {x"1FB2C3B789D5EA48ED16E79A0343986C691DACEC872BB07787D0F722AF5D1E2C"},
+    "lm24f - MStar webOS 11 (2026)":                       {x"564DB1CA7BFAB3796DDCF9700791502C390DD27AEBD4093152E49BC2503C97D9"},
 
     # LX/LGE (GP, NetCast, webOS)
     "lg1152 - LX GP4":                                     {x"4813B5B63C998A2874EF3320684AC8D9"},
@@ -571,6 +572,7 @@ collection "EPK": {
     "k24 - Realtek webOS 9 (2024)":                        {x"FA9EBB838B7BAFBA75EFE8D5A3560374EB0699A113411CA924051B4ADB52E10D"},
     "k24t - Realtek webOS 9 StanbyME 2 (2024)":            {x"1A8ADAB21D9FF995677DB32BCE2E0CD559AE86840EBF4A696872076E37DFFE8F"},
     "k25lp - Realtek webOS 10 (2025)":                     {x"25DF24166745B52EAB661455BED43DE376320FAA1F7824877B938DB869308B18"},
+    "k25lp - Realtek webOS 10 hospitality (2025)":         {x"6433656533636433653431333037653662333535626561366461326633623964"},
     "k24n - Realtek webOS 10 (2025)":                      {x"B2E8C3E214F044B823916E48FA074E606C7C5CD5E6902B6F99BD903DAC0C792F"},
     "k26 - Realtek webOS 11 (2026)":                       {x"9F139A93EA3405C32ED6C3699742C58AA5F1E5133A7DEA485A5FA21A76A3B771"},
     "k25lpnlm - Realtek webOS 11 (2026)":                  {x"80519D7449FF9D2FA9DFEC04A31008DDA5003E8B59A8ABB9C7D4A36DFAEED31C"},
