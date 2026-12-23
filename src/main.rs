@@ -14,8 +14,9 @@ struct Args {
     input_target: String,
     output_directory: Option<String>,
 
+    ///external key file(s)
     #[arg(short, long)]
-    key_file: Option<String>,
+    key_file: Vec<String>,
 
     ///format specific options
     #[arg(short, long)]
@@ -81,14 +82,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
 
-    // init key system
-    let keyfile = if let Some(keyfile_path) = args.key_file {
-        &fs::read_to_string(keyfile_path)?
-    } else {
-        //keys.ukf is included at compile time
-        include_str!("keys.ukf")
-    };
-    let ks = KeySystem::init(keyfile).map_err(|e| format!("failed to parse key file: {e}"))?;
+    // init built in key system
+    let builtin_keyfile = include_str!("keys.ukf");
+    let mut ks = KeySystem::init(builtin_keyfile).map_err(|e| format!("failed to parse built-in key file: {e}"))?;
+
+    //merge external key files if specified
+    for keyfile_path in args.key_file {
+        let keyfile = fs::read_to_string(&keyfile_path).map_err(|e| format!("failed to load external key file {keyfile_path}: {e}"))?;
+        ks.merge(&keyfile).map_err(|e| format!("failed to parse external key file {keyfile_path}: {e}"))?;
+    }
 
     let app_ctx;
 

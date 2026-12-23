@@ -69,7 +69,19 @@ pub fn extract_epk1(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Result<(), Box<
         //this is to make an odd variant with 32 max pak entries work
         let header_size_bytes = common::read_file(&file, 12, 4)?; //offset of first entry, can be treated as header size
         let header_size = u32::from_le_bytes(header_size_bytes.try_into().unwrap());
-        let max_pak_count = (header_size - 48) / 8; //header size minus common header + ota id (48) divide by size of pak entry (8). 
+
+        //flash epk
+        let mut label = "".to_string();
+        let is_flash_epk = header_size == 0;
+        let max_pak_count = if is_flash_epk {
+            file.seek(SeekFrom::Start(16))?;
+            label = common::string_from_bytes(&common::read_exact(&mut file, 32)?);
+
+            header.pak_count
+        } else {
+            (header_size - 48) / 8 //header size minus common header + ota id (48) divide by size of pak entry (8). 
+            
+        };
         if max_pak_count > 128 {
             return Err(format!("Unreasonable calculated pak count {}!!", max_pak_count).into());
         }
@@ -86,13 +98,21 @@ pub fn extract_epk1(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Result<(), Box<
             return Err(format!("Paks count in header({}) does not match the amount of non empty pak entries({})!", header.pak_count, paks.len()).into());
         }
 
-        let version = common::read_exact(&mut file, 4)?;
+        if is_flash_epk {
+            println!("EPK info [flash] -\nData size: {}\nPak count: {}\nLabel: {}", 
+                header.file_size, header.pak_count, label);
 
-        let ota_id_bytes = common::read_exact(&mut file, 32)?;
-        let ota_id = common::string_from_bytes(&ota_id_bytes);
+        } else {
+            let version = common::read_exact(&mut file, 4)?;
 
-        println!("EPK info -\nData size: {}\nHeader size: {}\nPak count: {}\nOTA ID: {}\nVersion: {:02x?}.{:02x?}.{:02x?}", 
+            let ota_id_bytes = common::read_exact(&mut file, 32)?;
+            let ota_id = common::string_from_bytes(&ota_id_bytes);
+
+            println!("EPK info -\nData size: {}\nHeader size: {}\nPak count: {}\nOTA ID: {}\nVersion: {:02x?}.{:02x?}.{:02x?}", 
                 header.file_size, header_size, header.pak_count, ota_id, version[2], version[1], version[0]);
+        }
+
+        
     }
 
     for (i, pak) in paks.iter().enumerate() {

@@ -35,6 +35,33 @@ impl KeySystem {
         parser.parse()
     }
 
+    //merges another key file with existing keysystem
+    pub fn merge(&mut self, input: &str) -> Result<(), Box<dyn std::error::Error>> {
+        let mut lexer = Lexer {input, pos: 0, line: 1};
+        let tokens = lexer.tokenize()?;
+        let mut parser = Parser {tokens, pos: 0};
+        let new = parser.parse()?;
+
+        //merge keys
+        self.keys.extend(new.keys);
+
+        //merge colections
+        for (name, recs) in new.collections {
+            let collection  = self.collections.entry(name).or_default();
+            for (rec_name, rec_data) in recs {
+                //if already exists, replace the data
+                if let Some(e) = collection.iter_mut().find(|(name,_)| name == &rec_name) {
+                    e.1 = rec_data;
+                } else{
+                    //if not exists, add the record
+                    collection.push((rec_name, rec_data));
+                }
+            }
+        }
+
+        Ok(())
+    }
+
     //gets a raw specified key
     pub fn get_key(&self, name: &str) -> Result<&Vec<Vec<u8>>, Box<dyn std::error::Error>> {
         self.keys.get(name).ok_or_else(|| format!("key {name} not found").into())

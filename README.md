@@ -17,7 +17,7 @@ Arguments:
 `[OUTPUT_FOLDER]` - Folder to save extracted files to. If not provided, extracted files will be saved in folder `_<INPUT_TARGET>`.   
 Options:  
 `-o, --options <OPTIONS>` - Format specific or global(for all formats that implement it) options, see the list below for format specific options. You can use this multiple times to activate multiple options.    
-`-k, --key-file [KEY_FILE]` - Path to the ukf key file. If not provided, the built in file will be used.  
+`-k, --key-file <KEY_FILE>` - Path(s) to external `.ukf` key file(s). Each provided file's content will be sequentially merged with the built-in key file.  
 ## Global options
 `dump_dec_hdrs` - For formats with an encrypted header - dump the decrypted header(s).    
 
