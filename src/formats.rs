@@ -140,6 +140,11 @@ pub fn get_registry() -> Vec<Format> {
             extractor_func: crate::formats::roku::extract_roku,
         },
         Format {
+            name: "roku_aimage",
+            detector_func: crate::formats::roku::aimage::is_aimage_file,
+            extractor_func: crate::formats::roku::aimage::extract_aimage,
+        },
+        Format {
             name: "sony_bdp",
             detector_func: crate::formats::sony_bdp::is_sony_bdp_file,
             extractor_func: crate::formats::sony_bdp::extract_sony_bdp,

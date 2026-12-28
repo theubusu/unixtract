@@ -42,8 +42,8 @@ impl AImageHeader {
     //    return format!("{}.{}-{}", release_id_major, release_id_minor, release_id_build)
     //}
 
-    pub fn image_type_str(&self) -> &str {
-        match self.image_type {
+    pub fn image_type_str(&self) -> String {
+        let name = match self.image_type {
             0x00 => "invalid",          
             0x01 => "debug_message",
             0x02 => "bloader",
@@ -73,8 +73,9 @@ impl AImageHeader {
             0x1A => "uboot_mipseb",
             0x1B => "initfs_squashfs",
             0x101 => "cramfs_auth",     // [O] merkle tree for cramfs
-            _ => "UNKNOWN",
-        }
+            _ => return format!("UNKNOWN(0x{:x})", self.image_type),
+        };
+        name.to_owned()
     }
 
     pub fn encmode_str(&self) -> &str {

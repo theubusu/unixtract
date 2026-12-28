@@ -252,7 +252,7 @@ Tip: if you have split ROM (.ROM-00 and .ROM-01), extract both into the same fol
 ## REDSONIC
 **Used in:** Found in LG DP1 media player, although could also be used in other devices with software developed by Alpha Networks(?)
 
-## Roku
+## Roku /AImage
 **Used in:** Roku TV's/players  
 **Common names:** `update.roku`   
 **Notes:** The contents of the update file can be extracted, but some firmware images contained inside are additionally encrypted, and they cannot be decrypted as of now. 
