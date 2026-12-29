@@ -28,6 +28,9 @@ pub fn extract_aimage(app_ctx: &AppContext, _ctx: Box<dyn Any>) -> Result<(), Bo
     let mut i = 1;
     while file.stream_position()? < file_size {
         let image: AImageHeader = file.read_le()?;
+        if image.image_type == 0x00 {   //invalid
+            break
+        }
         println!("\n#{} - Type: {} (0x{:x}), Lenght: {}, encmode: {}", 
                i, image.image_type_str(), image.image_type, image.lenght, image.encmode_str());
         //println!("{:#?}", image);
